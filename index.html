@@ -1,0 +1,165 @@
+<!DOCTYPE html><html>
+<head>
+<title>For Aarush 💗</title><style>
+body{
+    background:black;
+    color:#ffb6c1;
+    font-family:monospace;
+    text-align:center;
+    overflow:hidden;
+    margin-top:100px;
+}
+
+h1{
+    font-size:30px;
+    padding:20px;
+}
+
+.buttons{
+    margin-top:40px;
+}
+
+button{
+    padding:12px 24px;
+    margin:15px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+#yes{
+    background:#ff69b4;
+    color:white;
+}
+
+#no{
+    background:white;
+    color:black;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+</style></head><body><h1 id="question">Will you stay with me forever? 😭💗</h1><div class="buttons">
+<button id="yes" onclick="handleYes()">obviously 😼</button>
+<button id="no" onclick="handleNo()">no, I won't 🙄</button>
+</div><script>
+
+const questions = [
+
+{
+question: "Will you stay with me forever? 😭💗",
+yes: "obviously 😼",
+no: "no, I won't 🙄",
+runAway: "no"
+},
+
+{
+question: "Did i annoy you? 🔪",
+yes: "yes 🔪",
+no: "no, you don't 😌",
+runAway: "yes"
+},
+
+{
+question: "Am i your favorite headache? 😼",
+yes: "unfortunately yes 😭",
+no: "maybe no 🙄",
+runAway: "no"
+},
+
+{
+question: "Did i become your comfort person? 🫂",
+yes: "definitely 💗",
+no: "nohh 🙄",
+runAway: "no"
+},
+
+{
+question: "Can i keep bothering you like this forever? 😭",
+yes: "yes of course 😼",
+no: "no 😭",
+runAway: "no"
+},
+
+{
+question: "Did i mention Anya's name unnecessarily? 😭",
+yes: "yes 🤡",
+no: "no 😼",
+runAway: "yes"
+}
+
+];
+
+let currentQuestion = 0;
+
+function nextQuestion(){
+
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+
+document.getElementById("question").innerText =
+questions[currentQuestion].question;
+
+document.getElementById("yes").innerText =
+questions[currentQuestion].yes;
+
+document.getElementById("no").innerText =
+questions[currentQuestion].no;
+
+document.getElementById("yes").style.position = "static";
+document.getElementById("no").style.position = "static";
+
+}
+else{
+
+document.body.innerHTML = `
+<h1>
+Happy Birthday Mr. 6'2 🦤💗😸
+<br><br>
+May I always annoy you like this😌✨...hehehehe😸
+</h1>
+`;
+
+}
+
+}
+
+function moveButton(btn){
+
+const maxX = window.innerWidth - btn.offsetWidth - 20;
+const maxY = window.innerHeight - btn.offsetHeight - 20;
+
+btn.style.position = "fixed";
+btn.style.left = Math.random() * maxX + "px";
+btn.style.top = Math.random() * maxY + "px";
+
+}
+
+function handleYes(){
+
+if(questions[currentQuestion].runAway === "yes"){
+moveButton(document.getElementById("yes"));
+return;
+}
+
+nextQuestion();
+
+}
+
+function handleNo(){
+
+if(questions[currentQuestion].runAway === "no"){
+moveButton(document.getElementById("no"));
+return;
+}
+
+nextQuestion();
+
+}
+
+</script></body>
+</html>
